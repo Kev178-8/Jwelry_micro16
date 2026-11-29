@@ -1,0 +1,69 @@
+$date
+     Nov 29, 2026       15:14:54
+$end
+
+$version
+ SystemC 3.0.2-Accellera --- Nov 26 2026 01:52:34
+$end
+
+$timescale
+     1 ns
+$end
+
+$scope module SystemC $end
+$var wire   16  aaaaa  a [15:0]  $end
+$var wire   16  aaaab  b [15:0]  $end
+$var wire    4  aaaac  alu_op [3:0]  $end
+$var wire   16  aaaad  result [15:0]  $end
+$var wire    1  aaaae  zero       $end
+$var wire    1  aaaaf  negative       $end
+$var wire    1  aaaag  carry       $end
+$upscope $end
+$enddefinitions  $end
+
+$comment
+All initial values are dumped below at time 0 sec = 0 timescale units.
+$end
+
+$dumpvars
+b1010 aaaaa
+b101 aaaab
+b0 aaaac
+b1111 aaaad
+0aaaae
+0aaaaf
+0aaaag
+$end
+
+#1
+b101 aaaaa
+b1010 aaaab
+b1 aaaac
+b1111111111111011 aaaad
+1aaaaf
+1aaaag
+
+#2
+b1010101010101010 aaaaa
+b101010101010101 aaaab
+b10 aaaac
+b0 aaaad
+1aaaae
+0aaaaf
+0aaaag
+
+#3
+b11 aaaac
+b1111111111111111 aaaad
+0aaaae
+1aaaaf
+
+#4
+b100 aaaac
+
+#5
+b0 aaaaa
+b0 aaaab
+b101 aaaac
+
+#6

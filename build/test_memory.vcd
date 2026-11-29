@@ -1,0 +1,154 @@
+$date
+     Nov 29, 2026       15:14:54
+$end
+
+$version
+ SystemC 3.0.2-Accellera --- Nov 26 2026 01:52:34
+$end
+
+$timescale
+     1 ns
+$end
+
+$scope module SystemC $end
+$var wire    1  aaaaa  clk       $end
+$var wire    1  aaaab  rst       $end
+$var wire    1  aaaac  wr_en       $end
+$var wire    3  aaaad  wr_idx [2:0]  $end
+$var wire   16  aaaae  wr_data [15:0]  $end
+$var wire    3  aaaaf  rd_idx1 [2:0]  $end
+$var wire   16  aaaag  rd_data1 [15:0]  $end
+$var wire    1  aaaah  mem_read       $end
+$var wire    1  aaaai  mem_write       $end
+$var wire   12  aaaaj  addr [11:0]  $end
+$var wire   16  aaaak  wdata [15:0]  $end
+$var wire   16  aaaal  rdata [15:0]  $end
+$upscope $end
+$enddefinitions  $end
+
+$comment
+All initial values are dumped below at time 0 sec = 0 timescale units.
+$end
+
+$dumpvars
+1aaaaa
+1aaaab
+0aaaac
+b0 aaaad
+b0 aaaae
+b0 aaaaf
+b0 aaaag
+0aaaah
+0aaaai
+b0 aaaaj
+b0 aaaak
+b0 aaaal
+$end
+
+#5
+0aaaaa
+
+#10
+1aaaaa
+0aaaab
+
+#15
+0aaaaa
+
+#20
+1aaaaa
+1aaaac
+b11 aaaad
+b1010101010101010 aaaae
+b11 aaaaf
+
+#25
+0aaaaa
+b1010101010101010 aaaag
+
+#30
+1aaaaa
+0aaaac
+
+#35
+0aaaaa
+
+#40
+1aaaaa
+b101010101010101 aaaae
+
+#45
+0aaaaa
+
+#50
+1aaaaa
+b0 aaaae
+
+#55
+0aaaaa
+
+#60
+1aaaaa
+1aaaai
+b100000000 aaaaj
+b1001000110100 aaaak
+
+#65
+0aaaaa
+
+#70
+1aaaaa
+1aaaah
+0aaaai
+b1001000110100 aaaal
+
+#75
+0aaaaa
+
+#80
+1aaaaa
+1aaaab
+0aaaah
+b0 aaaal
+
+#85
+0aaaaa
+b0 aaaag
+
+#90
+1aaaaa
+0aaaab
+
+#95
+0aaaaa
+
+#100
+1aaaaa
+b0 aaaaf
+
+#101
+b1 aaaaf
+
+#102
+b10 aaaaf
+
+#103
+b11 aaaaf
+
+#104
+b100 aaaaf
+
+#105
+0aaaaa
+b101 aaaaf
+
+#106
+b110 aaaaf
+
+#107
+b111 aaaaf
+
+#108
+b11 aaaaf
+
+#109

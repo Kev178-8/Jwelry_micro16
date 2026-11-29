@@ -1,0 +1,51 @@
+# Microprocesador de 16 bits en SystemC (Presupuestos de Joyería)
+
+Proyecto en C++ / SystemC para el diseño modular de un microprocesador de 16 bits orientado al cálculo de presupuestos de joyería.
+
+Arquitectura definitiva: pipeline Harvard de cinco etapas.
+
+## Estructura
+
+```text
+Jwelry_micro16/
+├── hardware/
+│   ├── config.h       # Anchos y tipos derivados (16-bit data, 12-bit addr)
+│   ├── full_adder.h     # Sumador completo de 1 bit (compuertas puras)
+│   ├── adder16.h        # Sumador de 16 bits (16 instancias de FullAdder)
+│   ├── register_bank.h  # Banco de 8 registros (R0-R7)
+│   ├── ram.h            # RAM de datos
+│   ├── instruction_memory.h # RAM de instrucciones con dos puertos de lectura
+│   ├── computer_pipeline.h # Top-level pipeline Harvard de 5 etapas
+│   ├── pipeline_regs.h  # IF/ID, ID/EX, EX/MEM y MEM/WB
+│   ├── forwarding_unit.h
+│   ├── hazard_unit.h
+│   ├── branch_predictor.h
+│   ├── flag_register.h
+│   ├── halt_unit.h
+│   └── pipeline_trace.h # Traza automática de cada ciclo de simulación
+├── tests/
+│   ├── test_adder.cpp
+│   ├── test_memory.cpp
+│   ├── test_alu.cpp
+│   ├── test_decode.cpp
+│   ├── test_pipeline.cpp
+│   └── test_pipeline_features.cpp
+├── build/             # Ejecutables (.exe) y trazas VCD (.vcd)
+├── docs/
+│   └── 00_ARCHITECTURE.md
+├── Makefile
+└── README.md
+```
+
+## Compilación y simulación
+
+```sh
+make              # Compila y ejecuta el test del pipeline
+make test_adder   # Compila y ejecuta tests/test_adder.cpp desde build/ (genera build/test_adder.vcd)
+make test_memory  # Compila y ejecuta tests/test_memory.cpp desde build/ (genera build/test_memory.vcd)
+make test_alu     # Compila y ejecuta tests/test_alu.cpp
+make test_decode  # Compila y ejecuta tests/test_decode.cpp
+make test_pipeline # Compila y ejecuta tests/test_pipeline.cpp desde build/ (genera build/trace_pipeline.vcd)
+make test_pipeline_features # Verifica STA, LDA/ADD, CMP/JZ, CMP/JNC y HLT (genera build/trace_pipeline_features.vcd)
+make clean        # Elimina ejecutables y trazas en build/
+```

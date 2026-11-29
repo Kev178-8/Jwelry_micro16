@@ -1,0 +1,54 @@
+$date
+     Nov 29, 2026       15:29:58
+$end
+
+$version
+ SystemC 3.0.2-Accellera --- Nov 26 2026 01:52:34
+$end
+
+$timescale
+     1 ns
+$end
+
+$scope module SystemC $end
+$var wire   16  aaaaa  a [15:0]  $end
+$var wire   16  aaaab  b [15:0]  $end
+$var wire    1  aaaac  cin       $end
+$var wire   16  aaaad  sum [15:0]  $end
+$var wire    1  aaaae  cout       $end
+$upscope $end
+$enddefinitions  $end
+
+$comment
+All initial values are dumped below at time 0 sec = 0 timescale units.
+$end
+
+$dumpvars
+b0 aaaaa
+b0 aaaab
+0aaaac
+b0 aaaad
+0aaaae
+$end
+
+#1
+b1 aaaaa
+b1 aaaab
+b10 aaaad
+
+#2
+b11111111 aaaaa
+b100000000 aaaad
+
+#3
+b111010100110000 aaaaa
+b110000110101000 aaaab
+b1101011011011000 aaaad
+
+#4
+b1111111111111111 aaaaa
+b1 aaaab
+b0 aaaad
+1aaaae
+
+#5
