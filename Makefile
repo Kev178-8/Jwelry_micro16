@@ -1,5 +1,5 @@
 CXX        := g++
-CXXFLAGS   := -std=c++20 -Wall -Wextra -Ihardware
+CXXFLAGS   := -std=c++20 -Wall -Wextra -Ihardware -I.
 LDFLAGS    := -lsystemc
 BUILD_DIR  := build
 
@@ -33,6 +33,10 @@ PIPE_FEATURES_BIN   := $(BUILD_DIR)/test_pipeline_features.exe
 PIPE_FEATURES_SRCS  := tests/test_pipeline_features.cpp
 PIPE_FEATURES_DEPS  := $(PIPE_DEPS)
 
+JOYERIA_BIN   := $(BUILD_DIR)/test_joyeria.exe
+JOYERIA_SRCS  := tests/test_joyeria.cpp
+JOYERIA_DEPS  := $(PIPE_DEPS) jewelry_config.h
+
 ifeq ($(shell echo %OS%),Windows_NT)
     MKDIR_BUILD := if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
     RUN_PREFIX  :=
@@ -43,7 +47,7 @@ else
     CLEAN_CMD   := rm -f $(BUILD_DIR)/*.exe $(BUILD_DIR)/*.vcd
 endif
 
-.PHONY: all test_adder test_memory test_alu test_decode test_pipeline test_pipeline_features clean
+.PHONY: all test_adder test_memory test_alu test_decode test_pipeline test_pipeline_features test_joyeria clean
 
 all: test_pipeline test_pipeline_features
 
@@ -85,6 +89,12 @@ $(PIPE_FEATURES_BIN): $(PIPE_FEATURES_SRCS) $(PIPE_FEATURES_DEPS) | $(BUILD_DIR)
 
 test_pipeline_features: $(PIPE_FEATURES_BIN)
 	cd $(BUILD_DIR) && $(RUN_PREFIX)test_pipeline_features.exe
+
+$(JOYERIA_BIN): $(JOYERIA_SRCS) $(JOYERIA_DEPS) | $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $(JOYERIA_SRCS) -o $(JOYERIA_BIN) $(LDFLAGS)
+
+test_joyeria: $(JOYERIA_BIN)
+	cd $(BUILD_DIR) && $(RUN_PREFIX)test_joyeria.exe
 
 clean:
 	$(CLEAN_CMD)

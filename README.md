@@ -29,7 +29,9 @@ Jwelry_micro16/
 │   ├── test_alu.cpp
 │   ├── test_decode.cpp
 │   ├── test_pipeline.cpp
-│   └── test_pipeline_features.cpp
+│   ├── test_pipeline_features.cpp
+│   └── test_joyeria.cpp
+├── jewelry_config.h # Precios, factores, categorías y mapa de DMEM
 ├── build/             # Ejecutables (.exe) y trazas VCD (.vcd)
 ├── docs/
 │   └── 00_ARCHITECTURE.md
@@ -47,5 +49,6 @@ make test_alu     # Compila y ejecuta tests/test_alu.cpp
 make test_decode  # Compila y ejecuta tests/test_decode.cpp
 make test_pipeline # Compila y ejecuta tests/test_pipeline.cpp desde build/ (genera build/trace_pipeline.vcd)
 make test_pipeline_features # Verifica STA, LDA/ADD, CMP/JZ, CMP/JNC y HLT (genera build/trace_pipeline_features.vcd)
+make test_joyeria # Calcula un presupuesto desde DMEM/IMEM (genera build/trace_joyeria.vcd)
 make clean        # Elimina ejecutables y trazas en build/
 ```
