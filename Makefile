@@ -40,6 +40,10 @@ JOYERIA_SRCS  := tests/test_joyeria.cpp
 JOYERIA_DEPS  := $(PIPE_DEPS) jewelry_config.h tools/assembler.h \
                  programs/joyeria.asm
 
+ISA_BIN   := $(BUILD_DIR)/test_isa.exe
+ISA_SRCS  := tests/test_isa.cpp
+ISA_DEPS  := $(PIPE_DEPS) tools/assembler.h programs/isa_demo.asm
+
 ifeq ($(shell echo %OS%),Windows_NT)
     MKDIR_BUILD := if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
     RUN_PREFIX  :=
@@ -50,7 +54,7 @@ else
     CLEAN_CMD   := rm -f $(BUILD_DIR)/*.exe $(BUILD_DIR)/*.vcd
 endif
 
-.PHONY: all test_adder test_memory test_alu test_decode test_pipeline test_pipeline_features test_joyeria clean
+.PHONY: all test_adder test_memory test_alu test_decode test_pipeline test_pipeline_features test_joyeria test_isa clean
 
 all: test_pipeline test_pipeline_features
 
@@ -98,6 +102,12 @@ $(JOYERIA_BIN): $(JOYERIA_SRCS) $(JOYERIA_DEPS) | $(BUILD_DIR)
 
 test_joyeria: $(JOYERIA_BIN)
 	cd $(BUILD_DIR) && $(RUN_PREFIX)test_joyeria.exe
+
+$(ISA_BIN): $(ISA_SRCS) $(ISA_DEPS) | $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $(ISA_SRCS) -o $(ISA_BIN) $(LDFLAGS)
+
+test_isa: $(ISA_BIN)
+	cd $(BUILD_DIR) && $(RUN_PREFIX)test_isa.exe
 
 clean:
 	$(CLEAN_CMD)

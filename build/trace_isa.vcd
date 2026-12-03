@@ -1,0 +1,457 @@
+$date
+     Dec 02, 2026       22:28:44
+$end
+
+$version
+ SystemC 3.0.2-Accellera --- Nov 26 2026 01:52:34
+$end
+
+$timescale
+     1 ns
+$end
+
+$scope module SystemC $end
+$var wire    1  aaaaa  clk       $end
+$var wire    1  aaaab  rst       $end
+$var wire   12  aaaac  PC [11:0]  $end
+$var wire   16  aaaad  IF_instruction [15:0]  $end
+$var wire   16  aaaae  ID_instruction [15:0]  $end
+$var wire   16  aaaaf  EX_instruction [15:0]  $end
+$var wire   16  aaaag  MEM_instruction [15:0]  $end
+$var wire   16  aaaah  WB_instruction [15:0]  $end
+$var wire   16  aaaai  ALU_result [15:0]  $end
+$var wire    1  aaaaj  STALL       $end
+$var wire    1  aaaak  FLUSH       $end
+$var wire    1  aaaal  HALTED       $end
+$var wire   12  aaaam  DMEM_address [11:0]  $end
+$var wire   16  aaaan  DMEM_write_data [15:0]  $end
+$var wire   16  aaaao  DMEM_read_data [15:0]  $end
+$var wire   16  aaaap  R0 [15:0]  $end
+$var wire   16  aaaaq  R1 [15:0]  $end
+$var wire   16  aaaar  R2 [15:0]  $end
+$var wire   16  aaaas  R3 [15:0]  $end
+$var wire   16  aaaat  R4 [15:0]  $end
+$var wire   16  aaaau  R5 [15:0]  $end
+$var wire   16  aaaav  R6 [15:0]  $end
+$var wire   16  aaaaw  R7 [15:0]  $end
+$upscope $end
+$enddefinitions  $end
+
+$comment
+All initial values are dumped below at time 0 sec = 0 timescale units.
+$end
+
+$dumpvars
+0aaaaa
+1aaaab
+b10000000000 aaaac
+b0 aaaad
+b0 aaaae
+b0 aaaaf
+b0 aaaag
+b0 aaaah
+b0 aaaai
+0aaaaj
+0aaaak
+0aaaal
+b0 aaaam
+b0 aaaan
+b0 aaaao
+b0 aaaap
+b0 aaaaq
+b0 aaaar
+b0 aaaas
+b0 aaaat
+b0 aaaau
+b0 aaaav
+b0 aaaaw
+$end
+
+#5
+1aaaaa
+
+#10
+0aaaaa
+0aaaab
+
+#15
+1aaaaa
+b10000000001 aaaac
+
+#20
+0aaaaa
+b1000000000000 aaaad
+
+#25
+1aaaaa
+b10000000011 aaaac
+b1000000000000 aaaae
+
+#30
+0aaaaa
+b1001000000000 aaaad
+
+#35
+1aaaaa
+b10000000101 aaaac
+b1001000000000 aaaae
+b1000000000000 aaaaf
+
+#40
+0aaaaa
+b10000001000010 aaaad
+
+#45
+1aaaaa
+b10000000110 aaaac
+b10000001000010 aaaae
+b1001000000000 aaaaf
+b1000000000000 aaaag
+b100000000 aaaai
+
+#50
+0aaaaa
+b10010000000001 aaaad
+
+#55
+1aaaaa
+b10000000111 aaaac
+b10010000000001 aaaae
+b10000001000010 aaaaf
+b1001000000000 aaaag
+b1000000000000 aaaah
+b100010101 aaaai
+b100000000 aaaam
+b100000000 aaaan
+
+#60
+0aaaaa
+b10011010000000 aaaad
+b100000000 aaaap
+
+#65
+1aaaaa
+b10000001000 aaaac
+b10011010000000 aaaae
+b10010000000001 aaaaf
+b10000001000010 aaaag
+b1001000000000 aaaah
+b100000000 aaaai
+1aaaaj
+b10101 aaaan
+
+#70
+0aaaaa
+b1100000000000 aaaad
+b10101 aaaaq
+
+#75
+1aaaaa
+b0 aaaaf
+b10010000000001 aaaag
+b10000001000010 aaaah
+b0 aaaai
+0aaaaj
+b100000000 aaaan
+b10101 aaaao
+
+#80
+0aaaaa
+
+#85
+1aaaaa
+b10000001010 aaaac
+b1100000000000 aaaae
+b10011010000000 aaaaf
+b0 aaaag
+b10010000000001 aaaah
+b10101 aaaai
+b0 aaaam
+b0 aaaan
+
+#90
+0aaaaa
+b11011100000000 aaaad
+b10101 aaaar
+
+#95
+1aaaaa
+b10000001011 aaaac
+b11011100000000 aaaae
+b1100000000000 aaaaf
+b10011010000000 aaaag
+b0 aaaah
+b100000000 aaaai
+b10101 aaaam
+b10101 aaaan
+
+#100
+0aaaaa
+b11011100000001 aaaad
+
+#105
+1aaaaa
+b10000001100 aaaac
+b11011100000001 aaaae
+b11011100000000 aaaaf
+b1100000000000 aaaag
+b10011010000000 aaaah
+b11010 aaaai
+b100000000 aaaam
+b100000000 aaaan
+
+#110
+0aaaaa
+b11011001000010 aaaad
+b10101 aaaas
+
+#115
+1aaaaa
+b10000001101 aaaac
+b11011001000010 aaaae
+b11011100000001 aaaaf
+b11011100000000 aaaag
+b1100000000000 aaaah
+b10101 aaaai
+b101 aaaam
+b101 aaaan
+
+#120
+0aaaaa
+b11011100000011 aaaad
+b101 aaaat
+
+#125
+1aaaaa
+b10000001110 aaaac
+b11011100000011 aaaae
+b11011001000010 aaaaf
+b11011100000001 aaaag
+b11011100000000 aaaah
+
+#130
+0aaaaa
+b11011100000100 aaaad
+b11010 aaaas
+
+#135
+1aaaaa
+b10000001111 aaaac
+b11011100000100 aaaae
+b11011100000011 aaaaf
+b11011001000010 aaaag
+b11011100000001 aaaah
+b10101 aaaam
+b10101 aaaan
+
+#140
+0aaaaa
+b11011100000110 aaaad
+b10101 aaaas
+
+#145
+1aaaaa
+b10000010000 aaaac
+b11011100000110 aaaae
+b11011100000100 aaaaf
+b11011100000011 aaaag
+b11011001000010 aaaah
+b10000 aaaai
+b101 aaaam
+b101 aaaan
+
+#150
+0aaaaa
+b11011011000101 aaaad
+
+#155
+1aaaaa
+b10000010001 aaaac
+b11011011000101 aaaae
+b11011100000110 aaaaf
+b11011100000100 aaaag
+b11011100000011 aaaah
+b1010000 aaaai
+
+#160
+0aaaaa
+b100000000000001 aaaad
+
+#165
+1aaaaa
+b10000010011 aaaac
+b100000000000001 aaaae
+b11011011000101 aaaaf
+b11011100000110 aaaag
+b11011100000100 aaaah
+b0 aaaai
+
+#170
+0aaaaa
+b1111000000000 aaaad
+b10000 aaaas
+
+#175
+1aaaaa
+b10000010101 aaaac
+b1111000000000 aaaae
+b100000000000001 aaaaf
+b11011011000101 aaaag
+b11011100000110 aaaah
+b1000000000 aaaai
+1aaaak
+b1010000 aaaam
+b1010000 aaaan
+
+#180
+0aaaaa
+b1101000000000 aaaad
+b1010000 aaaas
+
+#185
+1aaaaa
+b0 aaaae
+b0 aaaaf
+b0 aaaag
+b11011011000101 aaaah
+b0 aaaai
+0aaaak
+b0 aaaam
+b0 aaaan
+
+#190
+0aaaaa
+
+#195
+1aaaaa
+b10000010111 aaaac
+b1101000000000 aaaae
+b0 aaaah
+b1000000000 aaaai
+
+#200
+0aaaaa
+b11011101000101 aaaad
+
+#205
+1aaaaa
+b10000011000 aaaac
+b11011101000101 aaaae
+b1101000000000 aaaaf
+b100000000 aaaai
+b100000000 aaaam
+b100000000 aaaan
+
+#210
+0aaaaa
+b100000000000010 aaaad
+
+#215
+1aaaaa
+b10000011010 aaaac
+b100000000000010 aaaae
+b11011101000101 aaaaf
+b1101000000000 aaaag
+b1000110 aaaai
+
+#220
+0aaaaa
+b1111000000000 aaaad
+
+#225
+1aaaaa
+b10000011100 aaaac
+b1111000000000 aaaae
+b100000000000010 aaaaf
+b11011101000101 aaaag
+b1101000000000 aaaah
+b1000000000 aaaai
+1aaaak
+b1010 aaaam
+b1010 aaaan
+
+#230
+0aaaaa
+b100000000000000 aaaad
+b1010 aaaau
+
+#235
+1aaaaa
+b0 aaaae
+b0 aaaaf
+b0 aaaag
+b11011101000101 aaaah
+b0 aaaai
+0aaaak
+b0 aaaam
+b0 aaaan
+
+#240
+0aaaaa
+
+#245
+1aaaaa
+b10000011110 aaaac
+b100000000000000 aaaae
+b0 aaaah
+b1000000000 aaaai
+
+#250
+0aaaaa
+b1111000000000 aaaad
+
+#255
+1aaaaa
+b10000100000 aaaac
+b1111000000000 aaaae
+b100000000000000 aaaaf
+1aaaak
+b100000000 aaaam
+b100000000 aaaan
+
+#260
+0aaaaa
+b1 aaaad
+
+#265
+1aaaaa
+b0 aaaae
+b0 aaaaf
+b0 aaaai
+0aaaak
+b0 aaaam
+b0 aaaan
+
+#270
+0aaaaa
+
+#275
+1aaaaa
+b10000100001 aaaac
+b1 aaaae
+b1000000000 aaaai
+
+#280
+0aaaaa
+b0 aaaad
+
+#285
+1aaaaa
+b10000100010 aaaac
+b0 aaaae
+b1 aaaaf
+b100000000 aaaam
+b100000000 aaaan
+
+#290
+0aaaaa
+
+#295
+1aaaaa
+b10000100001 aaaac
+b0 aaaaf
+b1 aaaag
+b0 aaaai
+1aaaal
+
+#300
