@@ -1,6 +1,8 @@
 #include <iostream>
+#include <sstream>
 #include <systemc.h>
 #include "computer_pipeline.h"
+#include "tools/assembler.h"
 
 int sc_main(int, char*[]) {
     sc_clock clk("clk", 10, SC_NS, 0.5, 0, SC_NS, false);
@@ -26,9 +28,14 @@ int sc_main(int, char*[]) {
     cpu.instruction_ram.ram[0x40E] = 0x411;
     cpu.instruction_ram.ram[0x40F] = asm_tipo_ldi(0);
     cpu.instruction_ram.ram[0x410] = 0xCAFE;
-    cpu.instruction_ram.ram[0x411] = asm_tipo_s(FUNCT_HLT);
-    cpu.instruction_ram.ram[0x412] = asm_tipo_ldi(5);
-    cpu.instruction_ram.ram[0x413] = 0x5555;
+    cpu.instruction_ram.ram[0x411] = asm_tipo_ldi(6);
+    cpu.instruction_ram.ram[0x412] = 6;
+    cpu.instruction_ram.ram[0x413] = asm_tipo_ldi(7);
+    cpu.instruction_ram.ram[0x414] = 7;
+    cpu.instruction_ram.ram[0x415] = asm_tipo_alu(6, 7, FUNCT_MUL);
+    cpu.instruction_ram.ram[0x416] = asm_tipo_s(FUNCT_HLT);
+    cpu.instruction_ram.ram[0x417] = asm_tipo_ldi(5);
+    cpu.instruction_ram.ram[0x418] = 0x5555;
 
     sc_trace_file* tf = sc_create_vcd_trace_file("trace_pipeline_features");
     tf->set_time_unit(1, SC_NS);
@@ -47,6 +54,8 @@ int sc_main(int, char*[]) {
     sc_trace(tf, cpu.reg_bank.reg_q[1], "R1");
     sc_trace(tf, cpu.reg_bank.reg_q[2], "R2");
     sc_trace(tf, cpu.reg_bank.reg_q[3], "R3");
+    sc_trace(tf, cpu.reg_bank.reg_q[6], "R6");
+    sc_trace(tf, cpu.reg_bank.reg_q[7], "R7");
     sc_trace(tf, cpu.reg_bank.reg_q[5], "R5");
     sc_trace(tf, cpu.ex_mem_addr, "MEM_addr");
     sc_trace(tf, cpu.ex_mem_store, "MEM_write_data");
@@ -75,15 +84,26 @@ int sc_main(int, char*[]) {
     bool flags_ok = !cpu.flag_zero.read() && !cpu.flag_carry.read() &&
                     !cpu.flag_negative.read();
     bool halt_ok = cpu.halted.read() && cpu.get_reg(5) == 0u &&
-                   cpu.pc_out.read() == 0x412u;
+                   cpu.pc_out.read() == 0x417u;
+    bool mul_pipeline_ok = cpu.get_reg(6) == 42u;
+
+    std::istringstream mul_source("MUL R6, R7\n");
+    const Assembler::ProgramImage mul_program = Assembler::assemble(mul_source);
+    const bool mul_assembly_ok =
+        mul_program.words.size() == 1 &&
+        mul_program.words[0].value == asm_tipo_alu(6, 7, FUNCT_MUL).to_uint();
 
     std::cout << "STA MEM[0x100]=5: " << (store_ok ? "PASS" : "FAIL") << "\n"
               << "LDA + ADD gives R1=10: " << (load_add_ok ? "PASS" : "FAIL") << "\n"
               << "CMP + JZ skips wrong path: " << (jz_ok ? "PASS" : "FAIL") << "\n"
               << "CMP + JNC skips wrong path: " << (jnc_ok ? "PASS" : "FAIL") << "\n"
+              << "MUL R6=6*7 gives 42: " << (mul_pipeline_ok ? "PASS" : "FAIL") << "\n"
+              << "Assembler accepts MUL R6, R7: "
+              << (mul_assembly_ok ? "PASS" : "FAIL") << "\n"
               << "Final flags Z=0,C=0,N=0: " << (flags_ok ? "PASS" : "FAIL") << "\n"
               << "HLT freezes before R5 write: " << (halt_ok ? "PASS" : "FAIL") << "\n";
 
     sc_close_vcd_trace_file(tf);
-    return (store_ok && load_add_ok && jz_ok && jnc_ok && flags_ok && halt_ok) ? 0 : 1;
+    return (store_ok && load_add_ok && jz_ok && jnc_ok && mul_pipeline_ok &&
+            mul_assembly_ok && flags_ok && halt_ok) ? 0 : 1;
 }

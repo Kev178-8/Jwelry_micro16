@@ -1,5 +1,5 @@
 $date
-     Nov 29, 2026       15:14:54
+     Dec 02, 2026       21:19:44
 $end
 
 $version
@@ -67,3 +67,22 @@ b0 aaaab
 b101 aaaac
 
 #6
+b110 aaaaa
+b111 aaaab
+b110 aaaac
+b101010 aaaad
+0aaaaf
+
+#7
+b1111111111111111 aaaaa
+b10 aaaab
+b1111111111111110 aaaad
+1aaaaf
+1aaaag
+
+#8
+b1111111111111111 aaaab
+b1 aaaad
+0aaaaf
+
+#9

@@ -74,10 +74,19 @@ SC_MODULE(PipelineConsoleTrace) {
         if (halted.read()) finished = true;
     }
 
+    void sample_cycles() {
+        while (true) {
+            wait(clk.negedge_event());
+            wait(SC_ZERO_TIME);
+            wait(SC_ZERO_TIME);
+            wait(SC_ZERO_TIME);
+            wait(SC_ZERO_TIME);
+            print_cycle();
+        }
+    }
+
     SC_CTOR(PipelineConsoleTrace)
         : cycle(0), header_printed(false), finished(false) {
-        SC_METHOD(print_cycle);
-        sensitive << clk.neg();
-        dont_initialize();
+        SC_THREAD(sample_cycles);
     }
 };

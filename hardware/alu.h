@@ -2,9 +2,10 @@
 #include <systemc.h>
 #include "config.h"
 #include "adder16.h"
+#include "multiplier16.h"
 
 // ALU combinacional de 16 bits
-// alu_op: 0=ADD, 1=SUB, 2=AND, 3=OR, 4=XOR, 5=NOT
+// alu_op: 0=ADD, 1=SUB, 2=AND, 3=OR, 4=XOR, 5=NOT, 6=MUL
 // Para ADD/SUB se reutiliza el Adder16 ya construido.
 // Para SUB: carry=1 indica borrow (underflow sin signo, A < B).
 SC_MODULE(ALU) {
@@ -22,8 +23,10 @@ SC_MODULE(ALU) {
     sc_signal<bool>        add_cin;
     sc_signal<sc_uint<16>> add_sum;
     sc_signal<bool>        add_cout;
+    sc_signal<sc_uint<32>> mul_product;
 
     Adder16* adder;
+    Multiplier16* multiplier;
 
     // Dirige las entradas del sumador según la operación (combinacional)
     void drive_adder() {
@@ -69,6 +72,10 @@ SC_MODULE(ALU) {
         case 5:  // NOT (ignora b)
             res = ~a_val;
             break;
+        case 6: // MUL: resultado bajo de 16 bits; carry indica producto > 16 bits
+            res = mul_product.read().range(15, 0);
+            c = mul_product.read().range(31, 16) != 0u;
+            break;
         default:
             res = 0;
         }
@@ -87,12 +94,20 @@ SC_MODULE(ALU) {
         adder->sum(add_sum);
         adder->cout(add_cout);
 
+        multiplier = new Multiplier16("multiplier");
+        multiplier->a(a);
+        multiplier->b(b);
+        multiplier->product(mul_product);
+
         SC_METHOD(drive_adder);
         sensitive << a << b << alu_op;
 
         SC_METHOD(compute);
-        sensitive << a << b << alu_op << add_sum << add_cout;
+        sensitive << a << b << alu_op << add_sum << add_cout << mul_product;
     }
 
-    ~ALU() { delete adder; }
+    ~ALU() {
+        delete adder;
+        delete multiplier;
+    }
 };

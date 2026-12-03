@@ -49,6 +49,9 @@ int sc_main(int argc, char* argv[]) {
         { 0xAAAA, 0x5555, 3, 0xFFFF, false, true,  false, "OR   0xAAAA|0x5555"  },
         { 0xAAAA, 0x5555, 4, 0xFFFF, false, true,  false, "XOR  0xAAAA^0x5555"  },
         { 0x0000, 0x0000, 5, 0xFFFF, false, true,  false, "NOT  ~0x0000"        },
+        {     6,     7,    6,     42, false, false, false, "MUL  6*7"             },
+        { 0xFFFF, 2,      6, 0xFFFE, false, true,  true,  "MUL  overflow"        },
+        { 0xFFFF, 0xFFFF, 6, 0x0001, false, false, true, "MUL  maximum operands" },
     };
 
     int failures = 0;

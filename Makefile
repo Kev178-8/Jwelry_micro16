@@ -13,7 +13,8 @@ MEM_DEPS   := hardware/config.h hardware/register_bank.h hardware/ram.h
 
 ALU_BIN    := $(BUILD_DIR)/test_alu.exe
 ALU_SRCS   := tests/test_alu.cpp
-ALU_DEPS   := hardware/config.h hardware/full_adder.h hardware/adder16.h hardware/alu.h
+ALU_DEPS   := hardware/config.h hardware/full_adder.h hardware/adder16.h \
+              hardware/multiplier16.h hardware/alu.h
 
 DEC_BIN    := $(BUILD_DIR)/test_decode.exe
 DEC_SRCS   := tests/test_decode.cpp
@@ -23,6 +24,7 @@ PIPE_BIN   := $(BUILD_DIR)/test_pipeline.exe
 PIPE_SRCS  := tests/test_pipeline.cpp
 PIPE_DEPS  := hardware/config.h hardware/isa.h hardware/pc.h hardware/ram.h \
               hardware/decoder.h hardware/register_bank.h hardware/alu.h \
+              hardware/multiplier16.h \
               hardware/computer_pipeline.h hardware/pipeline_regs.h \
               hardware/forwarding_unit.h hardware/hazard_unit.h \
               hardware/branch_predictor.h hardware/instruction_memory.h \
@@ -31,11 +33,12 @@ PIPE_DEPS  := hardware/config.h hardware/isa.h hardware/pc.h hardware/ram.h \
 
 PIPE_FEATURES_BIN   := $(BUILD_DIR)/test_pipeline_features.exe
 PIPE_FEATURES_SRCS  := tests/test_pipeline_features.cpp
-PIPE_FEATURES_DEPS  := $(PIPE_DEPS)
+PIPE_FEATURES_DEPS  := $(PIPE_DEPS) tools/assembler.h
 
 JOYERIA_BIN   := $(BUILD_DIR)/test_joyeria.exe
 JOYERIA_SRCS  := tests/test_joyeria.cpp
-JOYERIA_DEPS  := $(PIPE_DEPS) jewelry_config.h
+JOYERIA_DEPS  := $(PIPE_DEPS) jewelry_config.h tools/assembler.h \
+                 programs/joyeria.asm
 
 ifeq ($(shell echo %OS%),Windows_NT)
     MKDIR_BUILD := if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)

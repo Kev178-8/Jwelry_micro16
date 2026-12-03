@@ -19,7 +19,7 @@
 const sc_uint<4> TIPO_S     = 0x0;  // Instrucciones de sistema: NOP, HLT
 const sc_uint<4> TIPO_LDI   = 0x1;  // Carga inmediata 16 bits (2 palabras)
 const sc_uint<4> TIPO_R_MEM = 0x2;  // Acceso a memoria: MOV, LDA, STA
-const sc_uint<4> TIPO_R_ALU = 0x3;  // ALU reg-reg: ADD, SUB, AND, OR, XOR, CMP
+const sc_uint<4> TIPO_R_ALU = 0x3;  // ALU reg-reg: ADD, SUB, AND, OR, XOR, CMP, MUL
 const sc_uint<4> TIPO_J     = 0x4;  // Saltos: JMP, JZ, JNC (2 palabras)
 
 // ---- Función para TIPO_S (bits [5:0]) ----
@@ -39,6 +39,7 @@ const sc_uint<6> FUNCT_AND  = 0x02;  // rd = rd & rs
 const sc_uint<6> FUNCT_OR   = 0x03;  // rd = rd | rs
 const sc_uint<6> FUNCT_XOR  = 0x04;  // rd = rd ^ rs
 const sc_uint<6> FUNCT_CMP  = 0x05;  // flags = rd - rs (descarta resultado)
+const sc_uint<6> FUNCT_MUL  = 0x06;  // rd = rd * rs (resultado bajo de 16 bits)
 
 // ---- Función para TIPO_J ----
 const sc_uint<6> FUNCT_JMP  = 0x00;  // Salto incondicional
@@ -73,6 +74,7 @@ inline const char* instruction_mnemonic(sc_uint<16> inst) {
         if (funct == FUNCT_OR) return "OR";
         if (funct == FUNCT_XOR) return "XOR";
         if (funct == FUNCT_CMP) return "CMP";
+        if (funct == FUNCT_MUL) return "MUL";
     } else if (opcode == TIPO_J) {
         if (funct == FUNCT_JMP) return "JMP";
         if (funct == FUNCT_JZ) return "JZ";
